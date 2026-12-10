@@ -12,6 +12,7 @@ export default function App() {
   const done = useCallback(() => setLoading(false), [])
   const { scrollYProgress } = useScroll()
   const sx = useSpring(scrollYProgress, { stiffness: 120, damping: 24 })
+
   return (
     <>
       <AnimatePresence>{loading && <Loader key="loader" onDone={done} />}</AnimatePresence>
@@ -19,8 +20,13 @@ export default function App() {
       <Navbar />
       <main>
         <Hero ready={!loading} />
-        <Stats />
-        <About />
+        <div className="bg-zone">
+          <div className="bg-zone-clip" aria-hidden="true">
+            <div className="bg-zone-bg" />
+          </div>
+          <Stats />
+          <About />
+        </div>
         <VisionMission />
         <Achievements />
         <Services />

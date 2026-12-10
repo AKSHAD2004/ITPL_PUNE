@@ -107,6 +107,15 @@ h2 em{font-style:normal;color:var(--blue)}
 .scroll-ind::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:#fff;animation:sc 1.6s infinite}
 @keyframes sc{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(15px)}}
 
+/* ---------- bg-zone (stats + marquee + about) ---------- */
+.bg-zone{position:relative;overflow:hidden;margin-top:-46px;padding-top:46px;z-index:5}
+.bg-zone-clip{position:absolute;inset:46px 0 0 0;overflow:hidden;z-index:0;pointer-events:none;background-color:#e8f1fc}
+.bg-zone-bg{position:absolute;inset:0;background:#e8f1fc url('./assets/bg-desktop.webp') center center/cover no-repeat}
+.bg-zone::before{content:"";position:absolute;inset:46px 0 0 0;background:linear-gradient(to bottom,rgba(243,248,255,0) 0%,rgba(243,248,255,0) 78%,rgba(243,248,255,.55) 91%,#f3f8ff 100%);z-index:1;pointer-events:none}
+.bg-zone::after{content:"";position:absolute;top:46px;left:0;right:0;height:110px;background:linear-gradient(to bottom,rgba(10,31,92,.28) 0%,rgba(30,111,208,.14) 38%,rgba(255,210,63,.06) 65%,rgba(243,248,255,0) 100%);z-index:2;pointer-events:none}
+.bg-zone>:not(.bg-zone-clip){position:relative;z-index:4}
+.bg-zone>.stats{z-index:6}
+
 /* ---------- stats ---------- */
 .stats{margin-top:-46px;position:relative;z-index:6;padding:0}
 .stats .g{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -278,6 +287,9 @@ footer p.it{font-family:'Poppins';font-style:italic;color:#fff;font-weight:600}
   .opp{grid-template-columns:repeat(3,1fr)}
   .badge{left:12px}
 }
+@media(max-width:768px){
+  .bg-zone-bg{background-image:url('./assets/bg-mobile.webp')}
+}
 @media(max-width:640px){
   body{font-size:16.5px}
   .wrap{width:90%}
@@ -285,6 +297,9 @@ footer p.it{font-family:'Poppins';font-style:italic;color:#fff;font-weight:600}
   .tab span{padding:10px 40px 10px 16px}
   .brand img{height:48px}
   .nav.stuck .brand img{height:44px}
+  .bg-zone{margin-top:-30px;padding-top:30px}
+  .bg-zone-clip,.bg-zone::before{inset:30px 0 0 0}
+  .bg-zone::after{top:30px}
   .stats{margin-top:-30px}.stats .g{gap:12px}.stat{padding:20px 10px;border-radius:20px}
   .sv,.resp,.sup,.who,.why,.imgstrip{grid-template-columns:1fr}
   .who{grid-template-columns:1fr 1fr}.who .wh2:last-child{grid-column:1/-1}
