@@ -75,6 +75,7 @@ export default function Navbar({ ready = true }) {
             {navItems.map(([id, label], i) => (
               <motion.a key={id} className="l" href={`#${id}`} onClick={() => setOpen(false)} initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.2 + i * 0.07 }}>{label}</motion.a>
             ))}
+            <LangSwitch lang={lang} setLang={setLang} />
             <a className="btn y" href="#agency" onClick={() => setOpen(false)}>Authorized Taluka Agency →</a>
           </motion.div>
         )}
