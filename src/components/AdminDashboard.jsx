@@ -82,7 +82,7 @@ export default function AdminDashboard({ onExit }) {
   const [editingNoteText, setEditingNoteText] = useState('')
   const [statusBanner, setStatusBanner] = useState('')
   const [rzpKey, setRzpKey] = useState(() => loadDashboardData().settings?.razorpayKeyId || '')
-  const [rzpFee, setRzpFee] = useState(() => String(loadDashboardData().settings?.premiumFeeInr || 999))
+  const [rzpFee, setRzpFee] = useState(() => String(loadDashboardData().settings?.premiumFeeInr || 99))
 
   useEffect(() => {
     const sync = () => setData(loadDashboardData())
@@ -107,7 +107,7 @@ export default function AdminDashboard({ onExit }) {
       setAuthed(true)
       setAuthError('')
     } else {
-      setAuthError('Invalid passcode. Default passcode is itpl2026.')
+      setAuthError('Invalid passcode. Please try again.')
     }
   }
 
@@ -277,7 +277,6 @@ export default function AdminDashboard({ onExit }) {
           >
             ← Back to Website
           </button>
-          <div className="adm-hint">Default passcode: <b>itpl2026</b></div>
         </form>
       </div>
     )
@@ -747,7 +746,7 @@ export default function AdminDashboard({ onExit }) {
                   e.preventDefault()
                   updateSettings({
                     razorpayKeyId: rzpKey.trim(),
-                    premiumFeeInr: Number(rzpFee) > 0 ? Number(rzpFee) : 999,
+                    premiumFeeInr: Number(rzpFee) > 0 ? Number(rzpFee) : 99,
                   })
                   notify('Razorpay settings saved.')
                 }}

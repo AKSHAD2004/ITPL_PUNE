@@ -1,4 +1,4 @@
-import { collection, deleteDoc, doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDoc, getDocs, onSnapshot, query, setDoc, where } from 'firebase/firestore'
 import { db } from './firebase'
 
 const STORAGE_KEY = 'itpl_admin_dashboard_v1'
@@ -84,8 +84,8 @@ const DEFAULT_DATA = {
   ],
   premiumMembers: [],
   settings: {
-    razorpayKeyId: import.meta.env?.VITE_RAZORPAY_KEY_ID || '',
-    premiumFeeInr: 999,
+    razorpayKeyId: import.meta.env?.VITE_RAZORPAY_KEY_ID || 'rzp_live_RWnDtUotXuBUnO',
+    premiumFeeInr: 99,
   },
 }
 
@@ -109,8 +109,11 @@ export function loadDashboardData() {
       notes: Array.isArray(parsed.notes) ? parsed.notes : [],
       premiumMembers: Array.isArray(parsed.premiumMembers) ? parsed.premiumMembers : [],
       settings: {
-        razorpayKeyId: parsed.settings?.razorpayKeyId ?? (import.meta.env?.VITE_RAZORPAY_KEY_ID || ''),
-        premiumFeeInr: Number(parsed.settings?.premiumFeeInr) > 0 ? Number(parsed.settings.premiumFeeInr) : 999,
+        razorpayKeyId: parsed.settings?.razorpayKeyId || import.meta.env?.VITE_RAZORPAY_KEY_ID || 'rzp_live_RWnDtUotXuBUnO',
+        premiumFeeInr:
+          Number(parsed.settings?.premiumFeeInr) > 0 && Number(parsed.settings?.premiumFeeInr) !== 999
+            ? Number(parsed.settings.premiumFeeInr)
+            : 99,
       },
     }
   } catch {
@@ -265,7 +268,7 @@ export function addPremiumMember({ name, phone, email, taluka, district, plan = 
     taluka: String(taluka || '').trim(),
     district: String(district || '').trim(),
     plan,
-    amount: Number(amount) || data.settings.premiumFeeInr || 999,
+    amount: Number(amount) || data.settings.premiumFeeInr || 99,
     paymentId: String(paymentId || '').trim(),
     status: 'Paid',
     paidAt: new Date().toISOString(),
@@ -416,6 +419,29 @@ export function getNextTalukaStats(district, taluka, onRemoteUpdate) {
   }
 
   return localNext
+}
+
+export async function findEnquiryByPhone(phone) {
+  const clean = String(phone || '').replace(/\D/g, '').slice(-10)
+  if (clean.length !== 10) return null
+
+  const local = loadDashboardData().enquiries.find(
+    (item) => String(item.phone || '').replace(/\D/g, '').slice(-10) === clean
+  )
+  if (local) return local
+
+  if (db) {
+    try {
+      const snap = await getDocs(query(collection(db, 'enquiries'), where('phone', '==', clean)))
+      if (!snap.empty) {
+        const d = snap.docs[0]
+        return { id: d.id, ...d.data() }
+      }
+    } catch {
+      // Ignore network/rules errors and rely on local check
+    }
+  }
+  return null
 }
 
 export function createLogoAdminTrigger(windowMs = 600) {

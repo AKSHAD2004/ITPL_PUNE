@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Reveal, Tab } from './ui'
 import { BRANCHES, PHONES } from '../data'
 import { useLang } from '../lang'
-import { addEnquiry, addPremiumMember, getNextTalukaStats, loadDashboardData } from '../adminStore'
+import { addEnquiry, addPremiumMember, findEnquiryByPhone, getNextTalukaStats, loadDashboardData } from '../adminStore'
 import { DISTRICT_NAMES, MAHARASHTRA_DISTRICTS } from '../maharashtraData'
 
 function loadRazorpayScript() {
@@ -24,6 +24,8 @@ export function EnquiryFormCard({ onClose }) {
   const en = lang === 'en'
   const [f, setF] = useState({ name: '', phone: '', district: '', taluka: '', topic: 'Authorized Taluka Agency' })
   const [talukaStats, setTalukaStats] = useState(null)
+  const [duplicateMsg, setDuplicateMsg] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const [submittedEntry, setSubmittedEntry] = useState(null)
   const [showPremiumForm, setShowPremiumForm] = useState(false)
   const [premiumForm, setPremiumForm] = useState({ name: '', phone: '', email: '', district: '', taluka: '' })
@@ -80,6 +82,7 @@ export function EnquiryFormCard({ onClose }) {
     }
     if (k === 'phone') {
       const digits = e.target.value.replace(/\D/g, '').slice(0, 10)
+      setDuplicateMsg('')
       setF({ ...f, phone: digits })
       return
     }
@@ -98,8 +101,21 @@ export function EnquiryFormCard({ onClose }) {
     }
     setPremiumForm({ ...premiumForm, [k]: e.target.value })
   }
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
+    setDuplicateMsg('')
+    setSubmitting(true)
+    const existing = await findEnquiryByPhone(f.phone)
+    setSubmitting(false)
+    if (existing) {
+      const prevTaluka = existing.taluka ? ` (${existing.taluka})` : ''
+      setDuplicateMsg(
+        en
+          ? `This mobile number has already been filled for another taluka${prevTaluka}.`
+          : `हा मोबाईल नंबर आधीच दुसऱ्या तालुक्यासाठी${prevTaluka} भरलेला आहे.`
+      )
+      return
+    }
     const location = `${f.taluka}, ${f.district}`
     const saved = addEnquiry({
       name: f.name,
@@ -137,13 +153,13 @@ export function EnquiryFormCard({ onClose }) {
     setPayError('')
     const { settings } = loadDashboardData()
     const keyId = String(settings?.razorpayKeyId || '').trim()
-    const feeInr = Number(settings?.premiumFeeInr) > 0 ? Number(settings.premiumFeeInr) : 999
+    const feeInr = Number(settings?.premiumFeeInr) > 0 ? Number(settings.premiumFeeInr) : 99
 
     if (!keyId) {
       setPayError(
         en
-          ? 'Razorpay Key ID is not configured yet. Please add your Razorpay Key ID in Admin Dashboard → Storage & Settings.'
-          : 'Razorpay Key ID अद्याप सेट केलेला नाही. कृपया Admin Dashboard → Storage & Settings मध्ये Razorpay Key ID जोडा.'
+          ? 'Payment gateway is currently unavailable. Please contact support.'
+          : 'पेमेंट गेटवे सध्या उपलब्ध नाही. कृपया सपोर्टशी संपर्क साधा.'
       )
       return
     }
@@ -476,7 +492,16 @@ export function EnquiryFormCard({ onClose }) {
                     <option value={en ? 'Website / Mobile App' : 'वेबसाईट / मोबाईल ॲप'}>{en ? 'Website / Mobile App' : 'वेबसाईट / मोबाईल ॲप'}</option>
                     <option value={en ? 'Internship / Training' : 'इंटर्नशिप / प्रशिक्षण'}>{en ? 'Internship / Training' : 'इंटर्नशिप / प्रशिक्षण'}</option>
                   </select>
-                  <motion.button whileTap={{ scale: 0.97 }} className="btn b" type="submit">{en ? 'Submit Enquiry →' : 'चौकशी पाठवा →'}</motion.button>
+                  {duplicateMsg && (
+                    <p style={{ marginBottom: 12, padding: '10px 12px', borderRadius: 10, background: '#fee2e2', color: '#991b1b', fontSize: 13.5, fontWeight: 600 }}>
+                      {duplicateMsg}
+                    </p>
+                  )}
+                  <motion.button whileTap={{ scale: 0.97 }} className="btn b" type="submit" disabled={submitting}>
+                    {submitting
+                      ? (en ? 'Checking...' : 'तपासत आहे...')
+                      : (en ? 'Submit Enquiry →' : 'चौकशी पाठवा →')}
+                  </motion.button>
                 </motion.form>
               )}
             </AnimatePresence>
