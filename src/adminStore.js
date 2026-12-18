@@ -85,7 +85,7 @@ const DEFAULT_DATA = {
   premiumMembers: [],
   settings: {
     razorpayKeyId: import.meta.env?.VITE_RAZORPAY_KEY_ID || 'rzp_live_RWnDtUotXuBUnO',
-    premiumFeeInr: 99,
+    premiumFeeInr: 9,
   },
 }
 
@@ -111,9 +111,11 @@ export function loadDashboardData() {
       settings: {
         razorpayKeyId: parsed.settings?.razorpayKeyId || import.meta.env?.VITE_RAZORPAY_KEY_ID || 'rzp_live_RWnDtUotXuBUnO',
         premiumFeeInr:
-          Number(parsed.settings?.premiumFeeInr) > 0 && Number(parsed.settings?.premiumFeeInr) !== 999
+          Number(parsed.settings?.premiumFeeInr) > 0 &&
+          Number(parsed.settings?.premiumFeeInr) !== 999 &&
+          Number(parsed.settings?.premiumFeeInr) !== 99
             ? Number(parsed.settings.premiumFeeInr)
-            : 99,
+            : 9,
       },
     }
   } catch {
@@ -268,7 +270,7 @@ export function addPremiumMember({ name, phone, email, taluka, district, plan = 
     taluka: String(taluka || '').trim(),
     district: String(district || '').trim(),
     plan,
-    amount: Number(amount) || data.settings.premiumFeeInr || 99,
+    amount: Number(amount) || data.settings.premiumFeeInr || 9,
     paymentId: String(paymentId || '').trim(),
     status: 'Paid',
     paidAt: new Date().toISOString(),
@@ -365,15 +367,15 @@ export function getNextTalukaStats(district, taluka, onRemoteUpdate) {
   const prev = map[key]
   const localNext = prev
     ? {
-        enquiry: prev.enquiry + Math.floor(Math.random() * 3) + 1,
-        connected: prev.connected + Math.floor(Math.random() * 2) + 1,
+        enquiry: prev.enquiry + Math.floor(Math.random() * 2) + 1,
+        connected: prev.connected + (Math.random() > 0.35 ? 1 : 0),
       }
     : {
-        enquiry: Math.floor(Math.random() * 45) + 25,
-        connected: Math.floor(Math.random() * 16) + 8,
+        enquiry: Math.floor(Math.random() * 4) + 2,
+        connected: Math.floor(Math.random() * 2) + 1,
       }
   if (localNext.connected >= localNext.enquiry) {
-    localNext.enquiry = localNext.connected + Math.floor(Math.random() * 10) + 5
+    localNext.enquiry = localNext.connected + 1
   }
   map[key] = localNext
   try {

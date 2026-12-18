@@ -19,6 +19,7 @@ export default function App() {
     typeof document !== 'undefined' ? !document.getElementById('itpl-intro') : true
   )
   const [showPopup, setShowPopup] = useState(false)
+  const [popupCount, setPopupCount] = useState(0)
 
   useEffect(() => {
     const openForm = () => setShowPopup(true)
@@ -27,12 +28,14 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (!ready || isAdmin) return undefined
+    if (!ready || isAdmin || showPopup || popupCount >= 2) return undefined
+    const delay = popupCount === 0 ? 2000 : 8000
     const timer = setTimeout(() => {
       setShowPopup(true)
-    }, 300)
+      setPopupCount((c) => c + 1)
+    }, delay)
     return () => clearTimeout(timer)
-  }, [ready, isAdmin])
+  }, [ready, isAdmin, showPopup, popupCount])
 
   useEffect(() => {
     const syncRoute = () => setIsAdmin(isAdminRoute())

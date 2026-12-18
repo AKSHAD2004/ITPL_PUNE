@@ -82,7 +82,7 @@ export default function AdminDashboard({ onExit }) {
   const [editingNoteText, setEditingNoteText] = useState('')
   const [statusBanner, setStatusBanner] = useState('')
   const [rzpKey, setRzpKey] = useState(() => loadDashboardData().settings?.razorpayKeyId || '')
-  const [rzpFee, setRzpFee] = useState(() => String(loadDashboardData().settings?.premiumFeeInr || 99))
+  const [rzpFee, setRzpFee] = useState(() => String(loadDashboardData().settings?.premiumFeeInr || 9))
 
   useEffect(() => {
     const sync = () => setData(loadDashboardData())
@@ -746,7 +746,7 @@ export default function AdminDashboard({ onExit }) {
                   e.preventDefault()
                   updateSettings({
                     razorpayKeyId: rzpKey.trim(),
-                    premiumFeeInr: Number(rzpFee) > 0 ? Number(rzpFee) : 99,
+                    premiumFeeInr: Number(rzpFee) > 0 ? Number(rzpFee) : 9,
                   })
                   notify('Razorpay settings saved.')
                 }}

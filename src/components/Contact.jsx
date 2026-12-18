@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Reveal, Tab } from './ui'
 import { BRANCHES, PHONES } from '../data'
@@ -34,33 +34,6 @@ export function EnquiryFormCard({ onClose }) {
   const [premiumPaid, setPremiumPaid] = useState(null)
   const talukas = f.district ? MAHARASHTRA_DISTRICTS[f.district] || [] : []
   const premTalukas = premiumForm.district ? MAHARASHTRA_DISTRICTS[premiumForm.district] || [] : []
-
-  useEffect(() => {
-    if (!f.district || !f.taluka) return undefined
-    const id = setInterval(() => {
-      const next = getNextTalukaStats(f.district, f.taluka, (synced) => {
-        setTalukaStats((prev) =>
-          prev
-            ? {
-                enquiry: Math.max(prev.enquiry, synced.enquiry),
-                connected: Math.max(prev.connected, synced.connected),
-              }
-            : synced
-        )
-      })
-      if (next) {
-        setTalukaStats((prev) =>
-          prev
-            ? {
-                enquiry: Math.max(prev.enquiry + 1, next.enquiry),
-                connected: Math.max(prev.connected, next.connected),
-              }
-            : next
-        )
-      }
-    }, 4000)
-    return () => clearInterval(id)
-  }, [f.district, f.taluka])
   const set = (k) => (e) => {
     if (k === 'district') {
       setF({ ...f, district: e.target.value, taluka: '' })
@@ -74,9 +47,7 @@ export function EnquiryFormCard({ onClose }) {
         setTalukaStats(null)
         return
       }
-      const localStats = getNextTalukaStats(f.district, val, (synced) => {
-        setTalukaStats(synced)
-      })
+      const localStats = getNextTalukaStats(f.district, val)
       setTalukaStats(localStats)
       return
     }
@@ -153,7 +124,7 @@ export function EnquiryFormCard({ onClose }) {
     setPayError('')
     const { settings } = loadDashboardData()
     const keyId = String(settings?.razorpayKeyId || '').trim()
-    const feeInr = Number(settings?.premiumFeeInr) > 0 ? Number(settings.premiumFeeInr) : 99
+    const feeInr = Number(settings?.premiumFeeInr) > 0 ? Number(settings.premiumFeeInr) : 9
 
     if (!keyId) {
       setPayError(
@@ -428,8 +399,8 @@ export function EnquiryFormCard({ onClose }) {
                       style={{ width: '100%', lineHeight: 1.35, padding: '12px 18px', textAlign: 'center', flexDirection: 'column', gap: 2 }}
                       onClick={() => setShowPremiumForm(true)}
                     >
-                      <span>⭐ If you want to be a Premium member then click here</span>
-                      <span style={{ fontSize: 12.5, fontWeight: 700, opacity: 0.9 }}>प्रीमियम सदस्य व्हायचे असल्यास येथे क्लिक करा →</span>
+                      <span>⭐ Arrange the Premium Service Call</span>
+                      <span style={{ fontSize: 12.5, fontWeight: 700, opacity: 0.9 }}>प्रीमियम सर्व्हिस कॉल अरेंज करा →</span>
                     </motion.button>
                   </div>
                 </motion.div>
@@ -441,19 +412,6 @@ export function EnquiryFormCard({ onClose }) {
                   exit={{ opacity: 0 }}
                   onSubmit={submit}
                 >
-                  <input placeholder={en ? 'Your Name' : 'तुमचे नाव'} value={f.name} onChange={set('name')} required autoComplete="name" />
-                  <input
-                    placeholder={en ? '10-Digit Mobile Number' : '10 अंकी मोबाईल नंबर'}
-                    type="tel"
-                    inputMode="numeric"
-                    pattern="[0-9]{10}"
-                    maxLength={10}
-                    title={en ? 'Please enter a valid 10-digit mobile number' : 'कृपया 10 अंकी मोबाईल नंबर टाका'}
-                    value={f.phone}
-                    onChange={set('phone')}
-                    required
-                    autoComplete="tel"
-                  />
                   <select value={f.district} onChange={set('district')} aria-label={en ? 'Maharashtra District' : 'महाराष्ट्र जिल्हा'} required>
                     <option value="">{en ? 'Select District (Maharashtra)' : 'जिल्हा निवडा (महाराष्ट्र)'}</option>
                     {DISTRICT_NAMES.map((d) => <option key={d} value={d}>{d}</option>)}
@@ -482,17 +440,31 @@ export function EnquiryFormCard({ onClose }) {
                       }}
                     >
                       <span>📍 {f.taluka}</span>
-                      <span style={{ color: 'var(--blue2)' }}>
-                        {talukaStats.enquiry} Enquiry {talukaStats.connected} Connected
+                      <span style={{ display: 'inline-flex', gap: 8, flexWrap: 'wrap' }}>
+                        <span style={{ color: 'var(--blue2)' }}>{talukaStats.enquiry} Enquiry</span>
+                        <span style={{ color: '#15803d' }}>{talukaStats.connected} Connected</span>
                       </span>
                     </motion.div>
                   )}
-                  <select value={f.topic} onChange={set('topic')} aria-label="Topic">
+                  <select value={f.topic} onChange={set('topic')} aria-label="Category">
                     <option value="Authorized Taluka Agency">Authorized Taluka Agency</option>
                     <option value={en ? 'Software Products' : 'सॉफ्टवेअर प्रॉडक्ट्स'}>{en ? 'Software Products' : 'सॉफ्टवेअर प्रॉडक्ट्स'}</option>
                     <option value={en ? 'Website / Mobile App' : 'वेबसाईट / मोबाईल ॲप'}>{en ? 'Website / Mobile App' : 'वेबसाईट / मोबाईल ॲप'}</option>
                     <option value={en ? 'Internship / Training' : 'इंटर्नशिप / प्रशिक्षण'}>{en ? 'Internship / Training' : 'इंटर्नशिप / प्रशिक्षण'}</option>
                   </select>
+                  <input placeholder={en ? 'Your Name' : 'तुमचे नाव'} value={f.name} onChange={set('name')} required autoComplete="name" />
+                  <input
+                    placeholder={en ? '10-Digit Mobile Number' : '10 अंकी मोबाईल नंबर'}
+                    type="tel"
+                    inputMode="numeric"
+                    pattern="[0-9]{10}"
+                    maxLength={10}
+                    title={en ? 'Please enter a valid 10-digit mobile number' : 'कृपया 10 अंकी मोबाईल नंबर टाका'}
+                    value={f.phone}
+                    onChange={set('phone')}
+                    required
+                    autoComplete="tel"
+                  />
                   {duplicateMsg && (
                     <p style={{ marginBottom: 12, padding: '10px 12px', borderRadius: 10, background: '#fee2e2', color: '#991b1b', fontSize: 13.5, fontWeight: 600 }}>
                       {duplicateMsg}
