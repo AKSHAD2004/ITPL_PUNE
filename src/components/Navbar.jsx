@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { getData } from '../data'
 import { useLang } from '../lang'
+import { createLogoAdminTrigger } from '../adminStore'
 
 function LangSwitch({ lang, setLang }) {
   return (
@@ -32,6 +33,7 @@ export default function Navbar({ ready = true }) {
   const [stuck, setStuck] = useState(false)
   const [open, setOpen] = useState(false)
   const [act, setAct] = useState('')
+  const handleLogoClick = useMemo(() => createLogoAdminTrigger(), [])
 
   useEffect(() => {
     const on = () => setStuck(window.scrollY > 30)
@@ -51,7 +53,7 @@ export default function Navbar({ ready = true }) {
     <>
       <header className={`nav ${stuck ? 'stuck' : ''}`} style={{ zIndex: 300 }}>
         <div className="wrap nav-in">
-          <a href="#top" className="brand" aria-label="ITPL home">
+          <a href="#top" className="brand" aria-label="ITPL home" onClick={handleLogoClick}>
             <motion.img
               src="logo.png"
               alt="ITPL"
@@ -76,7 +78,7 @@ export default function Navbar({ ready = true }) {
               <motion.a key={id} className="l" href={`#${id}`} onClick={() => setOpen(false)} initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.2 + i * 0.07 }}>{label}</motion.a>
             ))}
             <LangSwitch lang={lang} setLang={setLang} />
-            <a className="btn y" href="#agency" onClick={() => setOpen(false)}>Authorized Taluka Agency →</a>
+            <a className="btn y" href="#agency" onClick={() => setOpen(false)}>{lang === 'en' ? 'Authorized Taluka Agency →' : 'एजन्सी घ्या →'}</a>
           </motion.div>
         )}
       </AnimatePresence>

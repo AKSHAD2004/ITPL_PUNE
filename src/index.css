@@ -152,8 +152,8 @@ h2 em{font-style:normal;color:var(--blue)}
 .photo img{width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;left:-18px;bottom:-24px;background:var(--navy);color:#fff;padding:16px 22px;border-radius:20px;font-weight:700;max-width:260px;box-shadow:var(--shadow)}
 .badge b{color:var(--yellow);display:block;font-size:26px;font-family:'Poppins'}
-.quote{margin-top:34px;display:flex;align-items:center;gap:18px;background:#0b0f1f;color:#fff;padding:18px 24px;border-radius:24px;font-weight:700;font-size:clamp(16px,2vw,20px)}
-.quote svg{flex:none;width:52px}
+.quote{margin-top:34px;display:flex;align-items:center;justify-content:center;gap:22px;background:#0b0f1f;color:#fff;padding:20px 28px;border-radius:24px;font-weight:700;font-size:clamp(16px,2vw,20px);text-align:left}
+.quote img{flex:none;width:72px;height:auto;object-fit:contain}
 
 /* ---------- vision / mission ---------- */
 .vm{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;margin-top:40px}
@@ -338,7 +338,8 @@ footer p.it{font-family:'Poppins';font-style:italic;color:#fff;font-weight:600}
   .pc .em{grid-row:1/4;margin:0}.pc .no,.pc .ct{display:none}
   .pc h4{font-size:16px;margin-bottom:2px}.pc p{font-size:15px;line-height:1.45}
   .vis,.mis{padding:26px 22px}
-  .quote{flex-direction:column;text-align:center}
+  .quote{flex-direction:column;text-align:center;gap:14px;padding:20px}
+  .quote img{width:68px}
   .tbl div{flex-direction:column;gap:2px}.tbl b{text-align:left}
   .price{padding:30px 24px}
   .cb{padding:24px 20px}

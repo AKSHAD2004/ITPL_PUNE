@@ -25,7 +25,7 @@ export default function Hero({ ready }) {
               : 'ITPL ही 16 मे 2016 रोजी रजिस्टर झालेली सॉफ्टवेअर आणि डिजिटल टेक्नॉलॉजी कंपनी आहे. आम्ही शिक्षण आणि व्यावसायिक क्षेत्रामध्ये डिजिटल परिवर्तन घडवून आणण्यासाठी कार्यरत आहोत.'}
           </motion.p>
           <motion.div className="ctas" {...p(0.5)}>
-            <a className="btn y" href="#agency">Authorized Taluka Agency →</a>
+            <a className="btn y" href="#agency">{en ? 'Authorized Taluka Agency →' : 'एजन्सी घ्या →'}</a>
             <a className="btn o" href="#products">{en ? 'Explore 40+ Products' : '40+ प्रॉडक्ट्स पहा'}</a>
           </motion.div>
         </div>

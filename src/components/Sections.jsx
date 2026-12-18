@@ -57,10 +57,12 @@ export function About() {
           </Reveal>
         </div>
         <Reveal className="quote" scale={0.95}>
-          <svg viewBox="0 0 100 110" aria-hidden="true"><path fill="#fff" d="M52 4c10 6 18 6 28 4 4 10 10 14 8 28-2 16 10 22 8 34-6 6-12 6-14 16-10 4-20 14-30 20-8-6-16-4-24-10-10-8-14-16-12-28-8-8 2-18-4-26 6-12 18-14 22-26 6-6 12-12 18-12z" opacity=".95" /></svg>
-          {en
-            ? 'We believe technology should not remain confined to big cities — it must reach every single village in Maharashtra.'
-            : 'आमचा विश्वास आहे की तंत्रज्ञान हे फक्त मोठ्या शहरांपुरते मर्यादित न राहता महाराष्ट्रातील प्रत्येक गावापर्यंत पोहोचले पाहिजे.'}
+          <img src="img/maharashtra-map.png" alt="Maharashtra Map" />
+          <span>
+            {en
+              ? 'We believe technology should not remain confined to big cities — it must reach every single village in Maharashtra.'
+              : 'आमचा विश्वास आहे की तंत्रज्ञान हे फक्त मोठ्या शहरांपुरते मर्यादित न राहता महाराष्ट्रातील प्रत्येक गावापर्यंत पोहोचले पाहिजे.'}
+          </span>
         </Reveal>
       </div>
     </section>
@@ -76,7 +78,7 @@ export function VisionMission() {
     <section className="on-dark">
       <div className="wrap">
         <div className="center">
-          <Tab>2 &amp; 3 · Vision &amp; Mission</Tab>
+          <Tab>Vision &amp; Mission</Tab>
           <Reveal as="h2">{en ? <>Our <em>Vision</em> &amp; Mission</> : <>आमचे <em>व्हिजन</em> आणि मिशन</>}</Reveal>
         </div>
         <div className="vm">

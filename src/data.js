@@ -158,7 +158,7 @@ const DATA = {
       ['📣', 'मार्केटिंग आणि सेल्स क्षेत्रातील व्यक्ती'],
       ['👨‍💻', 'IT क्षेत्रात व्यवसाय करू इच्छिणारे तरुण'],
       ['📍', 'स्वतःच्या तालुक्यात व्यवसाय उभारण्याची इच्छा असणारे व्यक्ती'],
-      ['🧭', 'स्थानिक स्तरावर टीम तयार करून व्यवसाय वाढवू शकणारे नेतृत्त्व'],
+      ['🏆', 'स्थानिक स्तरावर टीम तयार करून व्यवसाय वाढवू शकणारे नेतृत्त्व'],
     ],
     why: [
       '2016 पासून कार्यरत सॉफ्टवेअर कंपनी.',
@@ -305,7 +305,7 @@ const DATA = {
       ['📣', 'Marketing & Sales Professionals'],
       ['👨‍💻', 'Youth Aspiring to Build an IT Business'],
       ['📍', 'Individuals Wanting to Start a Venture in Their Taluka'],
-      ['🧭', 'Leaders Capable of Building & Growing a Local Team'],
+      ['🏆', 'Leaders Capable of Building & Growing a Local Team'],
     ],
     why: [
       'Established software company operating since 2016.',
