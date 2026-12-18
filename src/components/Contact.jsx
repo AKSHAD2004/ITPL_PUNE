@@ -176,6 +176,7 @@ export function EnquiryFormCard({ onClose }) {
       key: keyId,
       amount: Math.round(feeInr * 100),
       currency: 'INR',
+      international: false,
       name: 'ITPL (InfoTech Pvt. Ltd.)',
       description: 'ITPL Premium Membership',
       prefill: {
@@ -348,8 +349,8 @@ export function EnquiryFormCard({ onClose }) {
                     {payLoading
                       ? (en ? 'Opening Razorpay...' : 'Razorpay उघडत आहे...')
                       : (en
-                        ? `Pay ₹${loadDashboardData().settings.premiumFeeInr} via Razorpay →`
-                        : `Razorpay ने ₹${loadDashboardData().settings.premiumFeeInr} भरा →`)}
+                        ? `Pay ₹${loadDashboardData().settings.premiumFeeInr} INR via Razorpay →`
+                        : `Razorpay ने ₹${loadDashboardData().settings.premiumFeeInr} INR भरा →`)}
                   </motion.button>
                 </motion.form>
               ) : submittedEntry ? (
