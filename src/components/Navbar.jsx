@@ -78,7 +78,17 @@ export default function Navbar({ ready = true }) {
               <motion.a key={id} className="l" href={`#${id}`} onClick={() => setOpen(false)} initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.2 + i * 0.07 }}>{label}</motion.a>
             ))}
             <LangSwitch lang={lang} setLang={setLang} />
-            <a className="btn y" href="#agency" onClick={() => setOpen(false)}>{lang === 'en' ? 'Authorized Taluka Agency →' : 'एजन्सी घ्या →'}</a>
+            <a
+              className="btn y"
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault()
+                setOpen(false)
+                window.dispatchEvent(new CustomEvent('itpl-open-enquiry'))
+              }}
+            >
+              {lang === 'en' ? 'Authorized Taluka Agency →' : 'एजन्सी घ्या →'}
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

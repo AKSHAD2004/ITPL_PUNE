@@ -27,7 +27,15 @@ export default function Footer() {
           </svg>
           <span>{en ? 'Call Now' : 'कॉल करा'}</span>
         </motion.a>
-        <motion.a className="btn y mbar-join" href="#contact" whileTap={{ scale: 0.95 }}>
+        <motion.a
+          className="btn y mbar-join"
+          href="#contact"
+          whileTap={{ scale: 0.95 }}
+          onClick={(e) => {
+            e.preventDefault()
+            window.dispatchEvent(new CustomEvent('itpl-open-enquiry'))
+          }}
+        >
           <span>{en ? 'Join Network' : 'एजन्सी घ्या'}</span>
           <span className="mbar-arr" aria-hidden="true">→</span>
         </motion.a>

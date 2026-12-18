@@ -21,6 +21,12 @@ export default function App() {
   const [showPopup, setShowPopup] = useState(false)
 
   useEffect(() => {
+    const openForm = () => setShowPopup(true)
+    window.addEventListener('itpl-open-enquiry', openForm)
+    return () => window.removeEventListener('itpl-open-enquiry', openForm)
+  }, [])
+
+  useEffect(() => {
     if (!ready || isAdmin) return undefined
     const timer = setTimeout(() => {
       setShowPopup(true)
